@@ -1,0 +1,52 @@
+.all_category {
+  background: #f9f9f9;
+
+  .container {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  .all_categoy_title {
+    margin-bottom: 50px;
+
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 138%;
+    color: #1a1a1a;
+  }
+
+  .all_category_list {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .all_category_item {
+    border-radius: 5px;
+    padding: 20px;
+    width: 263px;
+    height: 177px;
+
+    box-shadow: 0 15px 20px 0 rgba(0, 0, 0, 0.05);
+    background: #fff;
+  }
+
+  .all_category_item_link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .all_category_list_item_img {
+  }
+
+  .all_category_item_title {
+    font-family: var(--font-family);
+font-weight: 600;
+font-size: 14px;
+line-height: 136%;
+color: #1a1a1a;
+  }
+}

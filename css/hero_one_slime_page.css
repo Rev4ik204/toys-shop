@@ -1,0 +1,42 @@
+.hero_slime_page {
+  .container {
+  }
+
+  .slime_page_main_info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    padding-bottom: 30px;
+  }
+
+  .breadcamp {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .breadcamp_main, .breadcamp_slime {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 14px;
+    color: #e026ee;
+    /* text-decoration: solid; */
+    border-bottom: 1px solid #e026ee;
+  }
+
+  .breadcamp_one_slime {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 14px;
+    color: #838383;
+  }
+
+  .slime_page_title {
+    font-family: var(--font-family);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 138%;
+    color: #1a1a1a;
+  }
+}
