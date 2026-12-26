@@ -20,7 +20,7 @@
       <div id="light_start"></div>
       <div id="add_message"></div>
       <div id="faq"></div>
-       <div id="news"></div>
+      <div id="news"></div>
       <div id="useful"></div>
 
       <!-- <div id="hero"></div>
@@ -64,11 +64,51 @@
             return;
           }
 
+          const template = document.createElement("template");
+          template.innerHTML = html;
+
+          const baseUrl = new URL("./", window.location.href);
+
+          function resolvePath(path) {
+            return new URL(path.replace(/^(\.\.\/)+/, ""), baseUrl).href;
+          }
+
+          // Виправлення відносних шляхів
+          template.content
+            .querySelectorAll("[src], [href], [poster], [srcset]")
+            .forEach((element) => {
+              ["src", "href", "poster"].forEach((attr) => {
+                const value = element.getAttribute(attr);
+
+                if (value && !value.startsWith("#")) {
+                  element.setAttribute(attr, new URL(value, baseUrl).href);
+                }
+              });
+
+              // Виправлення шляхів адаптивних зображень
+              const srcset = element.getAttribute("srcset");
+
+              if (srcset) {
+                element.setAttribute(
+                  "srcset",
+                  srcset
+                    .split(",")
+                    .map((item) => {
+                      const [url, ...params] = item.trim().split(/\s+/);
+
+                      return [new URL(url, baseUrl).href, ...params].join(" ");
+                    })
+                    .join(", "),
+                );
+              }
+            });
+
+          // Вставлення компонента в усі знайдені блоки
           elements.forEach((element) => {
-            element.innerHTML = html;
+            element.replaceChildren(template.content.cloneNode(true));
           });
         } catch (error) {
-          console.error("Ошибка загрузки:", error);
+          console.error("Помилка завантаження:", filePath, error);
         }
       }
 

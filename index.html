@@ -35,36 +35,91 @@
     <footer id="footer"></footer>
     <script>
       // Функция для загрузки кусочка HTML в нужный блок
-      function loadComponent(elementId, filePath) {
-        fetch(filePath)
-          .then((response) => response.text())
-          .then((data) => {
-            document.getElementById(elementId).innerHTML = data;
-          })
-          .catch((error) => console.error("Ошибка загрузки:", error));
+      async function loadComponent(selector, filePath) {
+        try {
+          const response = await fetch(filePath);
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const html = await response.text();
+          const elements = document.querySelectorAll(selector);
+
+          if (elements.length === 0) {
+            console.warn(`Елементи не знайдені: ${selector}`);
+            return;
+          }
+
+          const template = document.createElement("template");
+          template.innerHTML = html;
+
+          const baseUrl = new URL("./", window.location.href);
+
+          function resolvePath(path) {
+            return new URL(path.replace(/^(\.\.\/)+/, ""), baseUrl).href;
+          }
+
+          // Виправлення відносних шляхів
+          template.content
+            .querySelectorAll("[src], [href], [poster], [srcset]")
+            .forEach((element) => {
+              ["src", "href", "poster"].forEach((attr) => {
+                const value = element.getAttribute(attr);
+
+                if (value && !value.startsWith("#")) {
+                  element.setAttribute(attr, new URL(value, baseUrl).href);
+                }
+              });
+
+              // Виправлення шляхів адаптивних зображень
+              const srcset = element.getAttribute("srcset");
+
+              if (srcset) {
+                element.setAttribute(
+                  "srcset",
+                  srcset
+                    .split(",")
+                    .map((item) => {
+                      const [url, ...params] = item.trim().split(/\s+/);
+
+                      return [new URL(url, baseUrl).href, ...params].join(" ");
+                    })
+                    .join(", "),
+                );
+              }
+            });
+
+          // Вставлення компонента в усі знайдені блоки
+          elements.forEach((element) => {
+            element.replaceChildren(template.content.cloneNode(true));
+          });
+        } catch (error) {
+          console.error("Помилка завантаження:", filePath, error);
+        }
       }
 
       // Загружаем наши части
-      loadComponent("header", "./partials/header.html");
-      loadComponent("hero", "./partials/hero.html");
-      loadComponent("slider", "partials/slider.html");
-      loadComponent("brands", "partials/brands.html");
-      loadComponent("slime", "partials/slime.html");
-      loadComponent("fillers", "partials/fillers.html");
-      loadComponent("aquamozaika", "partials/aquamozaika.html");
-      loadComponent("delivery", "partials/delivery.html");
-      loadComponent("set1", "partials/set1.html");
-      loadComponent("set2", "partials/set2.html");
-      loadComponent("set_banner", "partials/set_banner.html");
-      loadComponent("opt", "partials/opt.html");
-      loadComponent("video_block", "partials/video_block.html");
-      loadComponent("template", "partials/template.html");
-      loadComponent("light_start", "partials/light_start.html");
-      loadComponent("add_message", "partials/add_message.html");
-      loadComponent("faq", "partials/faq.html");
-      loadComponent("news", "partials/news.html");
-      loadComponent("useful", "partials/useful.html");
-      loadComponent("footer", "partials/footer.html");
+      loadComponent("#header", "./partials/header.html");
+      loadComponent("#hero", "./partials/hero.html");
+      loadComponent("#slider", "partials/slider.html");
+      loadComponent("#brands", "partials/brands.html");
+      loadComponent("#slime", "partials/slime.html");
+      loadComponent("#fillers", "partials/fillers.html");
+      loadComponent("#aquamozaika", "partials/aquamozaika.html");
+      loadComponent("#delivery", "partials/delivery.html");
+      loadComponent("#set1", "partials/set1.html");
+      loadComponent("#set2", "partials/set2.html");
+      loadComponent("#set_banner", "partials/set_banner.html");
+      loadComponent("#opt", "partials/opt.html");
+      loadComponent("#video_block", "partials/video_block.html");
+      loadComponent("#template", "partials/template.html");
+      loadComponent("#light_start", "partials/light_start.html");
+      loadComponent("#add_message", "partials/add_message.html");
+      loadComponent("#faq", "partials/faq.html");
+      loadComponent("#news", "partials/news.html");
+      loadComponent("#useful", "partials/useful.html");
+      loadComponent("#footer", "partials/footer.html");
     </script>
   </body>
 </html>
