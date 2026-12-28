@@ -27,7 +27,49 @@
       </div>
       <div class="hero_one_slime_main">
         <div class="hero_one_slime_main_group">
-          <div class="hero_one_slime_img"></div>
+          <div class="hero_one_slime_img">
+            <div class="product_gallery">
+              <input type="radio" name="gallery" id="photo1" checked>
+              <input type="radio" name="gallery" id="photo2">
+              <input type="radio" name="gallery" id="photo3">
+              <input type="radio" name="gallery" id="photo4">
+              <input type="radio" name="gallery" id="photo5">
+
+              <div class="gallery_thumbs">
+                <label for="photo1">
+                  <img src="../images/img/one_slime_page/photo/photo1.png" alt="photo1">
+                </label>
+                 <label for="photo2">
+                  <img src="../images/img/one_slime_page/photo/photo2.png" alt="photo2">
+                </label>
+                 <label for="photo3">
+                  <img src="../images/img/one_slime_page/photo/photo3.png" alt="photo3">
+                </label>
+                 <label for="photo4">
+                  <img src="../images/img/one_slime_page/photo/photo4.png" alt="photo4">
+                </label>
+                 <label for="photo5">
+                  <img src="../images/img/one_slime_page/photo/photo5.png" alt="photo5">
+                </label>
+              </div>
+              <div class="gallery_main">
+                  <img class="gallery_photo photo1" src="../images/img/one_slime_page/photo/photo1.png" alt="photo1">
+                  <img class="gallery_photo photo2" src="../images/img/one_slime_page/photo/photo2.png" alt="photo2">
+                  <img class="gallery_photo photo3" src="../images/img/one_slime_page/photo/photo3.png" alt="photo3">
+                  <img class="gallery_photo photo4" src="../images/img/one_slime_page/photo/photo4.png" alt="photo4">
+                  <img class="gallery_photo photo5" src="../images/img/one_slime_page/photo/photo5.png" alt="photo5">
+
+              </div>
+              <dialog class="gallery_modal" id="gallery_modal">
+                <button class="gallery_close" type="button">&times;</button>
+                <button class="gallery_prev" type="button">&#10094;</button>
+                <img class="gallery_modal_img" src="" alt="foto">
+                <button class="gallery_next" type="button">&#10095;</button>
+                <span class="gallery_counter"></span>
+
+              </dialog>
+            </div>
+          </div>
           <div class="hero_one_slime_info_block">
             <div class="info">
               <p class="brief_description">Краткое описание:</p>

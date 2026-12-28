@@ -1,7 +1,7 @@
 .hero_slime_page {
   .container {
     border: 1px solid #f1f1f1;
-padding-bottom: 70px;
+    padding-bottom: 70px;
   }
 
   .slime_page_main_info {
@@ -94,11 +94,72 @@ padding-bottom: 70px;
     margin-bottom: 80px;
   }
 
-  .hero_one_slime_img {
+  /* .hero_one_slime_img {
     width: 445px;
     height: 490px;
 
     border: 2px solid #000;
+  } */
+
+  .product_gallery {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .gallery_thumbs > input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .gallery_thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 65px;
+    flex-shrink: 0;
+  }
+
+  .gallery_thumbs label {
+    display: block;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .gallery_thumbs img{
+    display: block;
+    width: 100%;
+  }
+
+  .gallery_main {
+  }
+
+  .gallery_photo {
+  }
+  .photo1 {
+  }
+  .photo2 {
+  }
+  .photo3 {
+  }
+  .photo4 {
+  }
+  .photo5 {
+  }
+  .gallery_modal {
+  }
+  .gallery_close {
+  }
+  .gallery_prev {
+  }
+  .gallery_modal_img {
+  }
+  .gallery_next {
+  }
+  .gallery_counter {
   }
 
   .hero_one_slime_info_block {
